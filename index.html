@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portafolio — LUIS MANUEL MORALES DE LA CRUZ | Desarrollador</title>
+  <meta name="description" content="Portafolio profesional — desarrollador de software, bases de datos y aplicaciones empresariales.">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- tsParticles (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div id="site">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div class="brand-text">
+          <h1>LUIS MANUEL MORALES DE LA CRUZ</h1>
+          <p class="muted">Desarrollador de Software</p>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="#home"><i class="fa-solid fa-house"></i> Inicio</a></li>
+
+          <li class="nav-item has-sub">
+            <button class="nav-link sub-toggle" aria-expanded="false"><i class="fa-solid fa-user"></i> Sobre mí <i class="fa-solid fa-chevron-down chevron"></i></button>
+            <ul class="sub-menu">
+              <li><a href="#about">Acerca</a></li>
+              <li><a href="#resume">Resumen</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#portfolio"><i class="fa-solid fa-diagram-project"></i> Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog"><i class="fa-solid fa-blog"></i> Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button id="themeToggle" class="icon-btn" title="Cambiar tema" aria-pressed="false"><i class="fa-solid fa-sun"></i></button>
+        <button id="menuToggleMobile" class="icon-btn mobile-hide" aria-label="Abrir/Cerrar menú"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main" class="main">
+
+      <!-- HERO -->
+      <section id="home" class="hero hero-full">
+        <div id="tsparticles" class="tsparticles" aria-hidden="true"></div>
+
+        <div class="hero-content container">
+          <div class="hero-left">
+            <div class="profile-upload">
+              <div class="profile-preview" id="profilePreview">
+                <img id="profileImage" src="Img/Perfil.png" alt="Foto de perfil" />
+              </div>
+              <input id="profileInput" type="file" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <span class="greeting">Hola, soy</span>
+            <h1 class="title"><span id="typeName">LUIS MANUEL MORALES DE LA CRUZ</span></h1>
+            <p class="subtitle">Desarrollador de Software — Backend & Sistemas Empresariales</p>
+            <p class="lead">Desarrollo soluciones escalables y de alto rendimiento, desde aplicaciones para Windows y APIs limpias hasta páginas web y videojuegos. Me enfoco en código robusto y probado, con despliegues automatizados que garantizan calidad y eficiencia.</p>
+            <div class="cta-row">
+              <a class="btn primary" href="#portfolio">Ver proyectos</a>
+              <a class="btn ghost" href="#contact">Contacto</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Bajar"><i class="fa-solid fa-angle-down"></i></a>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section section-bg">
+        <div class="container">
+          <header class="section-header">
+            <h2>Acerca de Mí</h2>
+            <p>Conoce más sobre mi experiencia y habilidades</p>
+          </header>
+
+          <div class="about-grid">
+            <!-- Texto principal -->
+            <div class="about-text">
+              <h3>Especialista en Desarrollo Empresarial</h3>
+              <p>Me especializo en diseñar y desarrollar sistemas de software altamente robustos y escalables, combinando arquitecturas en capas y microservicios con un manejo avanzado de bases de datos relacionales y NoSQL. He creado aplicaciones WPF complejas, incluyendo gestión de conexiones y operaciones sobre bases de datos, garantizando integridad, rendimiento y seguridad. Mis proyectos incluyen APIs limpias y eficientes, páginas web y videojuegos, siempre siguiendo prácticas de código probado y despliegues automatizados.</p>
+
+              <h3>Desarrollo de Videojuegos</h3>
+              <p>He desarrollado videojuegos completos utilizando Unity y C#, aplicando principios de diseño de software y programación orientada a objetos. Mis proyectos incluyen tanto la lógica del juego como la implementación de interfaces y sistemas de interacción, optimizados para rendimiento y estabilidad. Cada juego cuenta con su carpeta de proyecto y un archivo ejecutable de prueba, demostrando un flujo de desarrollo completo desde la concepción hasta la entrega funcional.</p>
+
+              <h3>Desarrollo de Páginas Web</h3>
+              <p>He creado sitios web completos utilizando HTML, CSS y JavaScript, combinando diseño moderno y responsivo con funcionalidad interactiva. Mis desarrollos incluyen interfaces limpias, navegación intuitiva y elementos dinámicos que mejoran la experiencia del usuario. Aplico buenas prácticas de desarrollo web, asegurando código organizado, mantenible y eficiente, con atención al rendimiento, compatibilidad entre navegadores y accesibilidad.</p>
+            </div>
+
+            <!-- Skills y herramientas -->
+            <aside class="about-skills">
+              <div class="skill">
+                <label>Diseño de BD</label>
+                <div class="bar"><div class="bar-fill" data-width="92"></div></div>
+              </div>
+              <div class="skill">
+                <label>Backend</label>
+                <div class="bar"><div class="bar-fill" data-width="88"></div></div>
+              </div>
+              <div class="skill">
+                <label>APIs</label>
+                <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+              </div>
+              <div class="skill">
+                <label>DevOps</label>
+                <div class="bar"><div class="bar-fill" data-width="70"></div></div>
+              </div>
+
+              <!-- Herramientas como tags -->
+              <h3 class="tools-title">Herramientas & Tecnologías</h3>
+              <div class="tools-tags">
+                <span class="tag">Visual Studio / VS Code</span>
+                <span class="tag">Git / GitHub</span>
+                <span class="tag">Postman</span>
+                <span class="tag">Azure / CI/CD</span>
+                <span class="tag">Unity</span>
+                <span class="tag">.NET / .NET Core</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">SQL Server / MySQL / PostgreSQL</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <header class="section-header">
+            <h2>Portafolio</h2>
+            <p>Proyectos seleccionados</p>
+          </header>
+
+          <div class="cards-grid">
+            <!-- Proyecto 1: La Caverna -->
+            <article class="card project">
+              <div class="card-icon"><i class="fa-solid fa-dragon"></i></div>
+              <h3>La Caverna</h3>
+              <p>Juego piloto en 2D donde un caballero debe escapar de una caverna, enfrentando desafíos de programación y elementos artísticos. Incluye personajes que narran la historia y mecánicas que ponen a prueba habilidades lógicas y creativas.</p>
+              <div class="card-actions">
+                <a class="btn small outline" href="Pag/La caverna/Lacaverna.html" target="_blank" rel="noopener noreferrer">Detalles</a>
+              </div>
+            </article>
+
+            <!-- Proyecto 2: NextMeet -->
+            <article class="card project">
+              <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+              <h3>NextMeet</h3>
+              <p>Sistema en WPF que permite reservar habitaciones y espacios para reuniones empresariales o académicas. Optimiza la gestión de recursos y brinda un entorno organizado para actividades productivas.</p>
+              <div class="card-actions">
+                <a class="btn small outline" href="Pag/NextMeet/NextMeet.html" target="_blank" rel="noopener noreferrer">Detalles</a>
+              </div>
+            </article>
+
+            <!-- Proyecto 3: Gestión de Tareas Web -->
+            <article class="card project">
+              <div class="card-icon"><i class="fa-solid fa-tasks"></i></div>
+              <h3>Gestión de Tareas</h3>
+              <p>Aplicación web que permite crear y administrar tareas, establecer fechas de vencimiento y organizar el trabajo diario de manera eficiente. Ideal para estudiantes y profesionales que buscan un control sencillo y efectivo de sus actividades.</p>
+              <div class="card-actions">
+                <a class="btn small outline" href="https://acxon02.github.io/Gesti-n-de-Tareas/" target="_blank" rel="noopener noreferrer">Detalles</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section id="blog" class="section section-bg">
+        <div class="container">
+          <header class="section-header">
+            <h2>Blog</h2>
+            <p>Artículos recientes</p>
+          </header>
+
+          <div class="cards-grid">
+            <!-- Blog 1 -->
+            <article class="card post" data-title="Optimización BD" data-desc="Mejores prácticas para índices y consultas.">
+              <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+              <h3>Optimización de Bases de Datos</h3>
+              <p>Considero que un buen diseño de índices y consultas eficientes es clave para el rendimiento de cualquier sistema. Una base de datos optimizada no solo mejora la velocidad de acceso a la información, sino que también asegura escalabilidad y estabilidad en proyectos empresariales de cualquier tamaño.</p>
+            </article>
+
+            <!-- Blog 2 -->
+            <article class="card post" data-title="Laravel en Empresas" data-desc="Ventajas y patrones para proyectos empresariales.">
+              <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+              <h3>Laravel en Empresas</h3>
+              <p>Laravel es una excelente opción para proyectos empresariales porque combina rapidez en el desarrollo con buenas prácticas de código. Me gusta cómo permite estructurar aplicaciones complejas de manera limpia, aplicando patrones como MVC y arquitectura modular, facilitando el mantenimiento y la escalabilidad.</p>
+            </article>
+
+            <!-- Blog 3 -->
+            <article class="card post" data-title="Desarrollo de Videojuegos" data-desc="El arte detrás de la creación de videojuegos únicos.">
+              <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+              <h3>Desarrollo de Videojuegos</h3>
+              <p>Para mí, el desarrollo de videojuegos es un verdadero arte: combina creatividad, narrativa y programación. Cada proyecto permite crear piezas únicas donde cada personaje, nivel o mecánica refleja un mundo propio. Disfruto explorando cómo pequeñas ideas se transforman en experiencias interactivas memorables, mientras aplico buenas prácticas de código y optimización de recursos.</p>
+            </article>
+
+            <!-- Blog 4 -->
+            <article class="card post" data-title="Inteligencia Artificial" data-desc="Aplicación y potencial de IA en proyectos.">
+              <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+              <h3>Inteligencia Artificial</h3>
+              <p>La Inteligencia Artificial está revolucionando la forma en que abordamos problemas complejos. Me interesa aplicar IA para automatizar procesos, analizar datos y generar soluciones inteligentes. Desde sistemas de recomendación hasta algoritmos predictivos, creo que la IA permite crear proyectos más eficientes, personalizados y con un enorme potencial creativo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="container">
+          <header class="section-header">
+            <h2>Contacto</h2>
+            <p>¿Tienes un proyecto? Hablemos</p>
+          </header>
+
+          <div class="contact-grid">
+            <form id="contactForm" class="form" action="https://formspree.io/f/mpwozpez" method="POST">
+              <div class="form-row"><input name="name" type="text" placeholder="Nombre" required></div>
+              <div class="form-row"><input name="email" type="email" placeholder="Email" required></div>
+              <div class="form-row"><textarea name="message" placeholder="Tu mensaje..." required></textarea></div>
+              <div class="form-row actions">
+                <button class="btn primary" type="submit">Enviar</button>
+                <button class="btn ghost" type="reset">Limpiar</button>
+              </div>
+            </form>
+
+            <aside class="contact-info">
+              <div class="info-item"><i class="fa-solid fa-envelope"></i>
+                <div><strong>Email</strong><span> luis.moralesdelacruz@cesunbc.edu.mx</span></div>
+              </div>
+              <div class="info-item"><i class="fa-solid fa-phone"></i>
+                <div><strong>Teléfono</strong><span> +52 (664) 586-8702</span></div>
+              </div>
+              <div class="info-item"><i class="fa-solid fa-map-marker-alt"></i>
+                <div><strong>Ubicación</strong><span> Tijuana, Baja california</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="container"><small>© <span id="year"></span> Tu Nombre — Todos los derechos reservados.</small></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- PROJECT/ARTICLE MODAL -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" class="modal-close" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-footer">
+        <button id="modalOk" class="btn primary">Cerrar</button>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
+

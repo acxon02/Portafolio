@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Caverna — Videojuego 2D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset y variables */
+    * { box-sizing: border-box; margin:0; padding:0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(135deg,#1b1b1b,#2e2e2e);
+      color: #fff;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Hero moderno y animado */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      padding: 3rem 1rem;
+      overflow: hidden;
+      background: url('img/Fondojuego.gif') center/cover no-repeat;
+    }
+    .hero::before {
+      content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.4); z-index:0;
+    }
+    .hero i {
+      font-size:2rem; color:#ffcc00; margin-bottom:1rem; position: relative; z-index:1;
+      animation: fadeUp 1s ease-out forwards; opacity:0;
+    }
+    .hero h1 {
+      font-size: 2.2rem; color: #ffcc00; margin-bottom: 1rem; text-shadow: 2px 2px #000;
+      position: relative; z-index:1; animation: fadeUp 1.2s ease-out forwards; opacity:0;
+    }
+    .hero p {
+      max-width: 650px; margin-bottom: 1.5rem; color: #ddd; font-size: 0.85rem;
+      opacity:0; animation: fadeUp 1.5s ease-out forwards; animation-delay: 0.3s;
+      position: relative; z-index:1;
+    }
+    .hero .btn {
+      background: #ff3300; color: #fff; padding: 0.7rem 1.5rem; border: 2px solid #fff;
+      border-radius: 6px; transition: all 0.3s; opacity:0; animation: fadeUp 1.8s ease-out forwards;
+      animation-delay: 0.6s; position: relative; z-index:1;
+    }
+    .hero .btn:hover { background: #ff6600; transform: translateY(-3px); }
+    @keyframes fadeUp { 0% {opacity:0; transform: translateY(20px);} 100% {opacity:1; transform: translateY(0);} }
+
+    /* Secciones */
+    .section {
+      max-width: 1000px; margin: 2rem auto; padding: 1rem; opacity:0; transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .section.visible { opacity:1; transform: translateY(0); }
+    .section h2 { color: #ffcc00; font-size: 1.2rem; margin-bottom: 1rem; text-align: center; }
+    .section p {
+      background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; color: #ddd;
+    }
+
+    /* Galería */
+    .gallery { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 2rem 0; }
+    .gallery img {
+      width: 260px; border: 3px solid #ffcc00; border-radius: 8px; image-rendering: pixelated;
+      transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;
+    }
+    .gallery img:hover { transform: scale(1.08); box-shadow: 0 0 20px #ffcc00aa; }
+
+    /* Modal único para imágenes */
+    #modal {
+      display: none; position: fixed; z-index: 999; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.85); justify-content:center; align-items:center;
+    }
+    #modal img { max-width:90%; max-height:90%; border-radius:8px; box-shadow:0 0 20px #000; }
+
+    /* Footer */
+    footer { text-align: center; padding: 1.5rem 0; background: #111; color: #999; font-size: 0.75rem; }
+
+    /* Responsive */
+    @media(max-width: 600px){ .gallery img { width: 100%; max-width: 300px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <i class="fa-solid fa-gamepad"></i>
+    <h1>La Caverna</h1>
+    <p>Controla a un caballero en un juego 2D donde debes escapar de la misteriosa caverna. Una historia contada por personajes únicos, combinando arte pixelado con desafíos de lógica y creatividad.</p>
+    <a class="btn" href="https://drive.google.com/drive/folders/1peqSKSugHwUuIkJ2k7Z-EFyQikt5Z69Q?usp=sharing" download>Descargar Juego</a>
+  </section>
+
+  <!-- Descripción -->
+  <section class="section" id="descripcion">
+    <h2>Acerca del Juego</h2>
+    <p>La Caverna es un juego piloto 2D desarrollado como un proyecto de prueba de habilidades de programación y diseño artístico. Cada nivel y personaje fue creado para ofrecer una experiencia única, combinando narrativa y retos de lógica.</p>
+  </section>
+
+  <!-- Creación -->
+  <section class="section" id="creacion">
+    <h2>Creado Por</h2>
+    <p>Desarrollador: Luis Manuel Morales de la Cruz</p>
+    <p>Herramientas: Unity, C#, Photoshop para pixel art</p>
+    <p>Año de Creación: 2022</p>
+  </section>
+
+  <!-- Galería -->
+  <section class="section" id="galeria">
+    <h2>Capturas del Juego</h2>
+    <div class="gallery">
+      <img src="img/1.png" alt="Captura 1">
+      <img src="img/2.png" alt="Captura 2">
+      <img src="img/3.png" alt="Captura 3">
+      <img src="img/4.png" alt="Captura 4">
+    </div>
+  </section>
+
+  <!-- Modal único -->
+  <div id="modal">
+    <img id="modal-img" src="" alt="Captura">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Luis Manuel Morales de la Cruz — Todos los derechos reservados.
+  </footer>
+
+  <script>
+    // Animación al hacer scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, {threshold:0.2});
+    sections.forEach(section => observer.observe(section));
+
+    // Modal para la galería
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const images = document.querySelectorAll('.gallery img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+      });
+    });
+
+    modal.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modalImg.src = '';
+    });
+  </script>
+
+</body>
+</html>

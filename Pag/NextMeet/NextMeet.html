@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextMeet — Sistema de Reservas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/nextmeet-icon.png" type="image/png">
+  <style>
+    /* Reset */
+    * { box-sizing: border-box; margin:0; padding:0; scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #f5f6fa; color:#222; line-height:1.5; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: url('img/Fondo.jpg') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.35); z-index:0;
+    }
+    .hero i { font-size:3rem; color:#1e90ff; margin-bottom:1rem; z-index:1; position: relative; }
+    .hero h1 { font-size:2.5rem; color:#fff; margin-bottom:1rem; z-index:1; position: relative; }
+    .hero p { max-width:650px; font-size:1rem; color:#eee; margin-bottom:1.5rem; z-index:1; position: relative; }
+    .hero .btn { background: #1e90ff; color: #fff; padding: 0.8rem 1.8rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; z-index:1; position: relative; transition: all 0.3s; }
+    .hero .btn:hover { background: #3399ff; transform: translateY(-3px); }
+
+    /* Secciones */
+    .section { max-width: 1000px; margin: 2rem auto; padding: 1rem; opacity:0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .section.visible { opacity:1; transform: translateY(0); }
+    .section h2 { text-align:center; color:#1e90ff; margin-bottom:1rem; }
+    .section p { background: rgba(30,144,255,0.05); padding:1rem; border-radius:6px; margin-bottom:1rem; }
+
+    /* Galería */
+    .gallery { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin:2rem 0; }
+    .gallery img { width:260px; border:2px solid #1e90ff; border-radius:8px; transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+    .gallery img:hover { transform: scale(1.05); box-shadow: 0 0 20px #1e90ffaa; }
+
+    /* Modal para imagen */
+    .modal { display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; }
+    .modal img { max-width:90%; max-height:90%; border-radius:8px; box-shadow:0 0 20px #000; }
+    .modal:target { display:flex; }
+
+    /* Footer */
+    footer { text-align:center; padding:1.5rem 0; background:#1e90ff; color:#fff; font-size:0.8rem; }
+
+    /* Responsive */
+    @media(max-width:600px){ .gallery img { width:100%; max-width:300px; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <i class="fa-solid fa-calendar-check"></i>
+    <h1>NextMeet</h1>
+    <p>Organiza y reserva salas de reuniones de forma rápida y sencilla. Ideal para empresas, estudiantes o cualquier proyecto que requiera espacios productivos.</p>
+    <a class="btn" href="https://github.com/acxon02/NextMeet.git">Abrir NextMeet</a>
+  </section>
+
+  <!-- Descripción -->
+  <section class="section" id="descripcion">
+    <h2>Acerca de NextMeet</h2>
+    <p>NextMeet es una aplicación de escritorio desarrollada en WPF, diseñada para optimizar la gestión y reserva de habitaciones en entornos corporativos o educativos. La plataforma permite administrar de manera eficiente los espacios disponibles, horarios y usuarios, ofreciendo una experiencia intuitiva y fluida tanto para administradores como para usuarios finales.</p>
+    <p>Entre sus principales funcionalidades se incluyen la planificación de reservas, selección de fechas y horas, gestión de tipos de habitación y complementos opcionales como proyectores, pizarras o café. Además, cuenta con un sistema de resúmenes y confirmaciones automáticas, asegurando que cada reserva se realice de manera ordenada y sin conflictos.</p>
+    <p>NextMeet está construido con un enfoque en arquitectura limpia y modular, facilitando la escalabilidad, el mantenimiento y la integración con bases de datos relacionales para la gestión de usuarios y reservas. Su diseño incorpora prácticas de desarrollo robustas, incluyendo validación de datos, manejo de errores y una interfaz intuitiva que mejora la productividad y reduce la complejidad en la gestión de espacios.</p>
+  </section>
+
+  <!-- Características -->
+  <section class="section" id="caracteristicas">
+    <h2>Características Principales</h2>
+    <p>Gestión de reservas para salas de reuniones.</p>
+    <p>Interfaz intuitiva y responsive.</p>
+    <p>Registro de usuarios y permisos de acceso.</p>
+    <p>Resumen de reservas y notificaciones.</p>
+  </section>
+
+  <!-- Galería -->
+  <section class="section" id="galeria">
+    <h2>Capturas de NextMeet</h2>
+    <div class="gallery">
+      <a href="#img1"><img src="img/1.png" alt="Captura 1"></a>
+      <a href="#img2"><img src="img/2.png" alt="Captura 2"></a>
+      <a href="#img3"><img src="img/3.png" alt="Captura 3"></a>
+    </div>
+  </section>
+
+  <!-- Modales para imágenes -->
+  <div class="modal" id="img1"><a href="#"><img src="img/1.png" alt="Captura 1"></a></div>
+  <div class="modal" id="img2"><a href="#"><img src="img/2.png" alt="Captura 2"></a></div>
+  <div class="modal" id="img3"><a href="#"><img src="img/3.png" alt="Captura 3"></a></div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Luis Manuel Morales de la Cruz — Todos los derechos reservados.
+  </footer>
+
+  <script>
+    // Animación al hacer scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.2});
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
+
